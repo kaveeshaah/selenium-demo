@@ -31,18 +31,18 @@ public class LoginTest {
         Assert.assertTrue(loginPage.getErrorMessage().contains("do not match"));
     }
 
-    @Test
+    @Test //
     public void lockedOutUser() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login("locked_out_user", "secret_sauce");
-        Assert.assertTrue(loginPage.getErrorMessage().contains("locked out"));
+        Assert.assertTrue(loginPage.getErrorMessage().contains("locked out")); //
     }
 
-    @Test
+    @Test //
     public void emptyUsername() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login("", "secret_sauce");
-        Assert.assertTrue(loginPage.getErrorMessage().contains("Username is required"));
+        Assert.assertTrue(loginPage.getErrorMessage().contains("Username is required")); //
     }
 
     @AfterMethod
